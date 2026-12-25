@@ -1,0 +1,9 @@
+*.env.local
+keys.env
+*.key
+*.pem
+.env
+__pycache__/
+*.so
+shots/
+.DS_Store

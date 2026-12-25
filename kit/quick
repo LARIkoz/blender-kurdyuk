@@ -1,0 +1,8 @@
+#!/bin/bash
+# quick <out> <frames> <px> <samples> [film options] : model and render a few moments, side by side in shots/ with number and time, words laid over
+#   quick t1 0,12,24 390 48            quick t2 0-29:5 390 48 --shape 16:9        BARE=1 quick ... = without words
+# Models first and takes the card only for rendering. Its pieces lie in a folder of their own (mesh-try), so a trial never disturbs a pass that is running.
+# NP = processes for modelling (5), COLS = pictures in a row (6), W = width of one in the sheet (390)
+D=$(cd "$(dirname "$0")" && pwd); [ $# -ge 4 ] || { sed -n '2,5p' "$0"; exit 1; }
+O=$1; FR=$2; PX=$3; S=$4; shift 4
+"$D/rr" "set -e; export MESH_DIR=\$(cd .. && pwd)/mesh-try; mkdir -p \$MESH_DIR/anim; ln -sf ../mesh/*.npz \$MESH_DIR/; python3 frameparts.py 1.0 $FR ${NP:-5}; bl45 film.py -- --frames $FR --px $PX --s $S --out $O $*; BARE=${BARE:-0} python3 strip.py $O $FR all ${W:-390} $O.jpg ${COLS:-6}" && "$D/rr" -g "$O.jpg" && echo "$D/shots/$O.jpg"

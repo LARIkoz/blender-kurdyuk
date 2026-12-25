@@ -1,0 +1,5 @@
+#!/bin/bash
+# pv <what> [views] [px] [samples] [out] : one thing from several sides, picture into shots/. what = a name in PREVIEW of shapes3d.py
+# views: front 34 34r side siderev back top low hero q qr, with commas. Light and colours = the look of the film
+D=$(cd "$(dirname "$0")" && pwd); [ $# -ge 1 ] || { sed -n '2,3p' "$0"; exit 1; }; O=${5:-pv-$1}
+"$D/rr" "bl45 prev.py -- $1 --views ${2:-34,front,side} --px ${3:-520} --s ${4:-24} --out $O" && "$D/rr" -g "$O.jpg" && echo "$D/shots/$O.jpg"

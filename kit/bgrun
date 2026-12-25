@@ -1,0 +1,37 @@
+#!/bin/bash
+# bgrun <name> '<command>' : a long job on the render machine that goes on without your computer, from its own frozen copy of src (src-<name>, a second one on the disk) and with its own
+#                            folder for nets (mesh-<name>), so that later changes, trials and other jobs cannot harm it.
+#                            The same line again goes on where it stopped. If src has changed since then it asks: -k = keep the old copy, -n = take a new one.
+#   bgrun clip1 'NOISE=0.06 bash night.sh clip1 780 256 5 0-29=src && bl45 mask.py -- --out clip1 --px 780 && python3 reel.py video clip1 clip1.mp4 16'
+# bgrun -s <name>          : is it running? last lines of its logs, number of pictures
+# bgrun -x <name>          : end it (the pictures that are there stay)
+D=$(cd "$(dirname "$0")" && pwd); . "$D/far.sh"; R=$MEM/$PROJECT
+W=; case ${1:-} in -s|-x|-k|-n) W=$1; shift;; esac
+N=${1:-}; C=${2:-}
+[[ $N =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || { sed -n '2,7p' "$0"; exit 1; }
+[[ $W == -s || $W == -x || -n $C ]] || { sed -n '2,7p' "$0"; exit 1; }
+[[ $W == -s || $W == -x ]] || "$D/rr" || exit 1
+far "bash -s -- ${W:-run} $N $R ${CY:-OPTIX} $(printf %q "${C:-none}") $(printf %q "${KEEP:-.}")" <<'S'
+W=$1; N=$2; R=$3; CY=$4; C=$5; KEEP=$6; P=$R/tmp/$N.pid
+case $KEEP in /*) ;; *) KEEP=$HOME/$KEEP;; esac; DISK=$KEEP/${R##*/}-render
+cd "$R" 2>/dev/null || { echo "nothing on the render machine at $R (a restart empties the memory)"; exit 1; }
+mine() { [ -s "$P" ] && [ "$(readlink /proc/$(cat "$P")/cwd)" = "$R/src-$N" ]; }          # the number may belong to somebody else by now
+case $W in
+-s) mine && echo "RUNNING, number $(cat $P)" || echo "not running"
+    tail -n 3 tmp/$N.night.log 2>/dev/null; tail -n 2 tmp/$N.log 2>/dev/null; tail -n 5 tmp/$N.out.log 2>/dev/null; echo "$(ls out/$N 2>/dev/null | grep -c png) pictures in out/$N"; exit 0;;
+-x) mine || { echo "not running"; exit 0; }
+    kill -TERM -- -$(cat $P); for k in $(seq 1 50); do mine || break; sleep .2; done; mine && echo "still there: $(cat $P)" || echo ended; exit 0;;
+esac
+mine && { echo "$N is running already, number $(cat $P)"; exit 1; }
+[ -d src-$N ] || [ "$W" = -n ] || [ ! -d $DISK/src-$N ] || { cp -a $DISK/src-$N src-$N; echo "the frozen copy src-$N came back from the disk"; }          # the machine was started again
+if [ -d src-$N ] && [ "$W" = run ] && ! diff -rq -x __pycache__ -x 'tape.so*' src src-$N > tmp/$N.diff; then
+  echo "src has changed since the frozen copy src-$N was made:"; head -5 tmp/$N.diff; echo "Nothing started. Say -k (go on with the old copy) or -n (new copy; pictures that are there stay as they are)."; exit 1
+fi
+[ "$W" = -n ] && [ -d src-$N ] && mkdir -p old && mv src-$N old/src-$N-$(date +%H%M%S)            # the old copy stays aside, it is small
+if [ ! -d src-$N ]; then cp -a src src-$N; mkdir -p $DISK; rsync -a --delete --exclude 'tape.so*' src-$N/ $DISK/src-$N/; NEW=-f; fi
+mkdir -p mesh-$N/anim; for f in mesh/*.npz; do [ -e "$f" ] || continue; [ -z "${NEW:-}" ] && [ -e mesh-$N/${f##*/} ] || ln -f "$f" mesh-$N/; done          # links, no copies: a part that is modelled again gets a new file and leaves the old one alone
+cd src-$N && export CY MESH_DIR=$R/mesh-$N TMPDIR=$R/tmp PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1
+setsid nohup nice -n 15 bash -c ". ./tools.sh; { $C
+}; E=\$?; echo \"JOB END code \$E\"; exit \$E" < /dev/null > ../tmp/$N.out.log 2>&1 &
+echo $! > $P; sleep 2; mine && echo "started, number $(cat $P), copy src-$N; look with: bgrun -s $N" || { echo "ended already (everything was there, or a fault):"; tail -n 1 ../tmp/$N.night.log 2>/dev/null; tail -n 5 ../tmp/$N.out.log; }
+S

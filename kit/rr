@@ -1,0 +1,13 @@
+#!/bin/bash
+# rr '<command>'       : copy src to the render machine and run the command there, in MEM/PROJECT/src (memory, low priority). Without a command: only copy.
+# rr -g a.jpg b.mp4    : fetch files from the out folder there into shots/ here
+# CY=CPU rr '...'      : on the processor; default is the graphics card (CY=OPTIX)
+# In the command stand ready (src/tools.sh):  bl45 film.py -- ...     = Blender, one render at a time (the lock everybody uses)
+#                                              blcheck stale.py -- ... = Blender without the lock, for checks that render nothing
+# src on the render machine becomes a mirror of src here: what is gone here goes there too. A long pass runs from a frozen copy, see bgrun.
+D=$(cd "$(dirname "$0")" && pwd); . "$D/far.sh"; R=$MEM/$PROJECT
+if [ "${1:-}" = -g ]; then shift; mkdir -p "$D/shots"; F=(); for f in "$@"; do F+=("$AT$R/out/$f"); done; rsync -a -e "ssh ${SSH[*]}" "${F[@]}" "$D/shots/"; exit $?; fi
+# the folder in the memory is made here and marked; a folder without our mark belongs to somebody else and is not touched
+far "R=$R; M=$(printf %q "$D")"' ; if [ -e "$R" ] && [ "$(cat "$R/.kit" 2>/dev/null)" != "$M" ]; then echo "STOP: $R on the render machine belongs to another folder. Take another PROJECT name; if it is really yours, put this line into $R/.kit : $M"; exit 9; fi; mkdir -p "$R/src" && printf %s "$M" > "$R/.kit"' || exit 1
+rsync -a --delete -e "ssh ${SSH[*]}" --exclude __pycache__ --exclude 'tape.so*' --exclude .DS_Store "$D/project.env" "$D/src/" "$AT$R/src/" || exit 1
+far "cd $R/src && bash ramroot.sh || exit 1; export CY=${CY:-OPTIX} PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TMPDIR=$R/tmp; nice -n 15 bash -c $(printf %q ". ./tools.sh; ${1:-true}"); E=\$?; bash ramroot.sh save; exit \$E"
