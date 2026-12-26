@@ -5,7 +5,7 @@ description: How to make 3D stills, clips and short films with Blender driven by
 
 # Blender Kurdyuk
 
-A playbook and a kit. It comes from ONE film of 32 seconds (about 950 pictures, 1080x1920, people, props, night light) that went from idea to assembled film in about 24 hours. Where something was not tried, the text says so. **Worked: speed, look, story, the pipeline. Not solved: poses and movement of people**; that film had crooked movements which everybody saw at once, and they are still being corrected.
+A playbook and a kit. It comes from ONE film of 32 seconds (about 950 pictures, 1080x1920, people, props, night light) that went from idea to assembled film in about 24 hours. Where something was not tried, the text says so. **Worked: speed, look, story, the pipeline. The weak place: poses and movement of people**; that film had crooked arms which its first viewer saw at once, and half of it was rendered again. The way that mended it is in [3](docs/3-animation.md#poses-that-a-body-can-do); its checks are described there and are not in the kit.
 
 ## Read what you need
 
@@ -26,6 +26,7 @@ Before you model or animate for a film read this file, 2 and 3 completely; befor
 - **net**: a mesh of points and quads. **piece**: the net of one soft thing for one frame. **hard / soft**: keeps its form / changes its form.
 - **the card**: the graphics card. **card-free**: needs only the processor. **the lock**: the file that lets one render at a time use the card.
 - **pass**: rendering a stretch of frames in one setting. **trial**: a small, rough one.
+- **story time**: the moment `time(i)` returns for picture i; it may stand still or jump. **bone**: the straight line between two joints, for example the forearm; no armature is meant.
 - **points**: pixels. **units**: in the picture 390 = its width; in the scene your own measure.
 - **sign**: any surface that gets words after rendering. **safe box**: the part of the picture no network covers with its buttons.
 - **the film**: the one this playbook was learned from. It is not in this repository.
@@ -54,7 +55,7 @@ Before you model or animate for a film read this file, 2 and 3 completely; befor
 6. **Soft things are modelled anew every frame** with `rest` and `velocity`; made anew = a mesh, never a curve.
 7. **Everything is set in every frame**, also what is hidden. Check with `stale.py`.
 8. **The cause must be seen**, meaning slow, gags fast. A stranger must understand why.
-9. **Hands hold, nothing goes into anything, limbs stay possible.** Contact is proven by numbers over the whole film; poses are looked at in motion, one character at a time, before the long pass.
+9. **Hands hold, nothing goes into anything, limbs stay possible.** Contact and joints are checked by numbers over the whole film; then poses are looked at in motion, one character at a time, before the long pass.
 10. **Signs are rendered empty**, words and numbers are laid over, with masks for what passes in front.
 11. **Close looks before the long pass**, not after: faces, hands, icons (mirrored?), print, at full size.
 12. **A long pass needs no living agent turn:** frozen sources, a runner that goes on after a fault, copy to the disk, status file, automatic assembly.
@@ -83,7 +84,7 @@ Then change `src/act.py`, `shapes3d.py`, `frameparts.py`, `film.py`: [kit/README
 
 ## Not known
 
-Sound; people moving well; trembling at 1080; how a film looks on a phone and after a network has compressed it; results in ads; rendering on a Mac or on Windows; EEVEE, armatures, simulations, downloaded models.
+Sound; people in longer motion than single gestures; trembling at 1080; how a film looks on a phone and after a network has compressed it; results in ads; rendering on a Mac or on Windows; EEVEE, armatures, simulations, downloaded models.
 
 ## Keeping it true
 

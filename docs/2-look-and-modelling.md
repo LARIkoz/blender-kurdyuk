@@ -28,7 +28,7 @@ A new thing costs roughly 10 to 30 minutes of an agent's time (a guess, not a me
 - Give each net two masks: `edge` (outer edges) and `cav` (grooves). Paint wears off where a hand would rub it, dirt sits in grooves. This does more against "plastic" than any texture.
 - Cells that were fine enough, in units of the film: a large painted shell .0075, head .0055, clothes .0045, teeth .0046 or finer, a hand in a close view .0021. Rough trials: cells 1.6 to 1.9 times larger.
 - Trap: melts softer than k = 0.20 need a larger `CULL` (the 0.24 in `mesh()` of `sdf.py`), else square patches appear on soft shapes.
-- Model a thing in its own small frame and place it with a matrix. A hand that holds a thing is modelled in the frame of that thing.
+- Model a thing in its own small frame and place it with a matrix. The fingers that hold a thing are modelled in the frame of that thing.
 - Mix straight and curved; add corners, flat planes, seams, screws, gaps. All-round shapes read as balloons.
 
 ## Faces
@@ -57,8 +57,8 @@ Real strands along centre lines (kit: `bl.hair`, `bl.load_hair`, `mats.hair_mat`
 ## Hands (the fault that came back most often)
 
 - One hand function with spread, curl per joint, thumb. If it makes a LEFT hand, mirror it for the right. Left and right were swapped on everybody until somebody looked close: thumbs on the wrong side.
-- Holding = the hand wraps the thing: built in the thing's frame, finger by finger, the thing's volume cut out of the hand, moved with the thing for the whole film.
-- The thing leads, the hand follows; then the elbow is solved ([3](3-animation.md)).
+- Holding = the hand wraps the thing: fingers built in the thing's frame, one by one, the thing's volume cut out of the hand. They stay on the thing for the whole film; wrist and forearm are modelled anew in every frame.
+- A thing that stands in the room leads, the hand follows, then the elbow is solved. A thing carried in the air follows the arm ([3](3-animation.md#poses-that-a-body-can-do)).
 - Prove contact by numbers in every frame of the WHOLE film: ask the distance formula of the furniture at the points of the hand's net. A character's forearm was 16 cm inside a piece of furniture although small sheets looked fine. Keep 4 mm. The kit has no ready tool for this.
 - Hands before the mouth hide the face: put them under the chin.
 

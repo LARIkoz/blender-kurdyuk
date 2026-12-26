@@ -70,7 +70,7 @@ Files in `mesh/<name>.npz`: `v` points, `n` normals, `q` quads, `mask_*`, `vec_*
 
 `K(t, (time, value[, easing into it]), ...)` keys, value a number or a list; easings `EA`: `s` soft (default), `o o3 o5` fast start, `i i3` slow start, `io`, `l`, `b` overshoot, `e` spring. `cl(v,a,b)` clamp, `rg(t, a, freq, damp)` ringing after a hit at a, `bp(t,a,b)` one hump, `wn(t,a,b,f,g)` soft window 0..1, `osc(t,hz)`, `lag(t, point, hz, k, damp)` something that trails behind.
 
-Not in the kit, and needed for people: a two-bone solver for arms and legs, a hand, a face, folds, a maker of hair strands. [2](2-look-and-modelling.md) and [3](3-animation.md) say what they must be able to do.
+Not in the kit, and needed for people: arms from two directions, a two-bone solver for hands and feet on things that stand in the room, a check of joint bounds, a hand, a face, folds, a maker of hair strands. [2](2-look-and-modelling.md) and [3](3-animation.md) say what they must be able to do.
 
 ## F. `filmkit.py`: class Base
 

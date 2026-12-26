@@ -10,12 +10,12 @@ Tools named here are in `kit/src` unless said otherwise.
 4. Pictures inside the picture (screens) are large enough: 592x1296 had to become 888x1944.
 5. Card-free checks over EVERY stretch: `stale.py` (things left over from other moments, also a thing that is never hidden), `coplanar.py` (two light cards in one plane), and a touch check for hands and bodies in things, which you write for your own shapes ([2](2-look-and-modelling.md), Hands).
 6. Moving and bending things as sheets of 40 frames in a row.
-   **People in motion, one at a time, at normal and half speed:** shoulder, elbow, wrist, fingers, neck, feet. Does the arm come out of the shoulder? Does the wrist bend in a way a wrist can? No tool here checks this: numeric checks passed a film in which crooked movements were seen at once.
+   **People in motion, one at a time, at normal and half speed:** shoulder, elbow, wrist, fingers, neck, feet. Does the arm come out of the shoulder? Does the wrist bend in a way a wrist can? No tool in the kit checks this. A film passed every numeric check for contact and jumps, and half of it was rendered again because of its arms; the list of joints out of bounds in [3](3-animation.md#before-every-final-pass) would have shown them in seconds.
 7. Crops at full size: every face, hand, icon, print. Icons mirrored? A pass was stopped after 42 final frames because of one.
 8. Signs empty, corners written; masks for signs planned.
 9. One sample setting, tried on two neighbour frames with a face.
 10. Seconds of one heavy frame of EVERY scene; end time told; `free -g`; room on the disk.
-11. Frozen sources, own folder of pieces, copy to the disk every 20 minutes, status file, automatic assembly (`bgrun`, `night.sh`). First about 9 frames under another pass name.
+11. Frozen sources, own folder of pieces, copy to the disk every 20 minutes, status file, automatic assembly (`bgrun`, `night.sh`). First about 9 frames under another pass name, and the whole chain (pieces, pictures, masks, words, film) once on three tiny pictures.
 12. Clean scenes first, disputed ones in a second wave: they can be mended while the rest renders.
 
 ## During
@@ -49,14 +49,14 @@ Tools named here are in `kit/src` unless said otherwise.
 | Props in the room before their time | frames again | `stale.py` |
 | Hand brown for 4 pictures: its lamp came .25 s late | 8 frames, under 3 min | frames in a row at every change of light; print a point of skin per frame |
 | Straight edge of light on a wall | 49 frames, 12 min | `coplanar.py` |
-| Impossible poses: arm from under the chin, wrist twisted | stretches to be rendered again | each person alone in motion, before the pass |
+| Impossible poses: arm from under the chin, wrist twisted | half of the film again: 473 frames, two hours of the card | list of joints out of bounds ([3](3-animation.md#before-every-final-pass)), then each person alone in motion |
 | Digits over a palm and over things flying past | masks for all pictures | masks from the start |
 
 A sheet can show OLD pieces: look at the age of the pieces before mending the same thing twice.
 
 ## Rendering single pictures again
 
-Fixed seed and same setting: a new picture differs from the old one by 1 of 255 at most, so single frames fit in without a seam. Eight pictures with words and two films took 2 min 40 s. Change the source, then `bgrun -n clip1 '... 0-119=1 120-130=src 131-950=1'`. Keep old pictures and old films beside the new ones. Tell everybody who uses the frames the exact numbers.
+Fixed seed and same setting: a new picture differs from the old one by 1 of 255 at most, so single frames fit in without a seam. Eight pictures with words and two films took 2 min 40 s. Change the source, then `bgrun -n clip1 '... 0-119=1 120-130=src 131-950=1'`. Keep old pictures and old films beside the new ones. Safest: render the correction into a pass of its own and put its pictures in by copy and rename; then the old ones can stay as hard links, which cost nothing. Never render straight into pictures that are hard links: Blender writes into the old file and both change (tried). Before you mix them, lay today's words over the OLD pictures in memory and compare with the old worded ones (a few lines around `reel.finish`): 0 differences means the change touches only what was rendered. Tell everybody who uses the frames the exact numbers.
 
 ## Layers of the finished picture, from bottom to top
 

@@ -72,11 +72,11 @@ blender-kurdyuk/
 
 ## What is proven, and what is not
 
-The basis is **one film**: 32 seconds, about 950 pictures at 1080x1920, people, props, night light, about 24 hours from idea to assembled film with one graphics card. The film is not in this repository, and its last corrections (poses) are still open. The kit is its general code, tried on the example of one second.
+The basis is **one film**: 32 seconds, about 950 pictures at 1080x1920, people, props, night light, about 24 hours from idea to assembled film with one graphics card. The film is not in this repository. Its last correction, the poses, meant rendering half of it again. The kit is its general code, tried on the example of one second.
 
 | Worked | Not proven |
 | --- | --- |
-| Speed: 12 s of an RTX 5060 for a 1080x1920 picture with people, 3 h 29 min for the film | **People in motion.** The weak place: the film had crooked arms and hands that everybody saw at once, and no check here finds that |
+| Speed: 12 s of an RTX 5060 for a 1080x1920 picture with people, 3 h 29 min for the film | **People in motion.** The weak place: the film had crooked arms that its first viewer saw at once. How they were mended is in [3](docs/3-animation.md#poses-that-a-body-can-do); that way was used on one film, and the kit has no check for it |
 | Look: two looks of one still side by side settled it in one reply | People from the kit alone: it has skin, cloth, eyes and hair materials, but no ready body, hand or face |
 | Long passes that go on after a killed Blender, a frozen Blender or an emptied memory | Passes with this kit longer than 30 pictures or larger than 540x960, a real restart of the machine |
 | Words and numbers laid on empty signs, with masks | Sound, results of ads, how it looks after a network has compressed it |

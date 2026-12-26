@@ -128,7 +128,7 @@ LOOK: the client's words; own characters only; banned: brands, characters of oth
 FRAME: safe box, places of captions, words allowed in the picture, signs stay empty
 STOPS: after <stages>. Everything between them runs without asking.
 SHOW: loop + mp4, 3 to 4 lines, one question
-CHECKS: sheets every 0.5 s, every 0.1 s where it is fast; every person alone in motion; close looks and card-free checks before every long pass; one sentence "what a stranger understands"
+CHECKS: sheets every 0.5 s, every frame where it is fast; list of joints out of bounds; every person alone in motion; close looks and card-free checks before every long pass; one sentence "what a stranger understands"
 RULES: model everything yourself, no helpers; write only into <folder> and /dev/shm/<project>; long jobs in the background; notes after every pass in <state file>
 NOT COVERED BY ANY YES: publishing, uploads, accounts, spending
 FIRST ANSWER, at most 10 lines, before building: the scenes in one sentence each, what you build first, what you are least sure of. Then go on.
